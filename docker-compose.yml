@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: demo-postgres
+    environment:
+      POSTGRES_USER: demo_user
+      POSTGRES_PASSWORD: demo_pass
+      POSTGRES_DB: demo_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    restart: always
+
+  spring-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: demo-spring
+    depends_on:
+      - postgres
+    ports:
+      - "8080:8080"
+    restart: always
+
+volumes:
+  pgdata:
